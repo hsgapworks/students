@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 // подключим факториал
-#include "../Rebuild/common/fctr.c"
+#include "../ex6/common/fctr.c"
 
 // объявим переменные для тейлоров
 const int MAX_N = 1000, MAX_I = 18;
@@ -12,7 +12,7 @@ const int sized = sizeof(double);
 const int sizesh = sizeof(short);
 
 // тейлоры
-#include "../Rebuild/common/elemf.c"
+#include "../ex6/common/elemf.c"
 
 
 // структура функций
@@ -31,8 +31,8 @@ typedef struct{
     };
 
 // задания
-#include "../Rebuild/common/mod1.c"
-#include "../Rebuild/common/mod2.c"
+#include "../ex6/common/mod1.c"
+#include "../ex6/common/mod2.c"
 
 
 
@@ -62,6 +62,7 @@ int main(void)
     }
 
 
+
     while (1)
     {
         char *cg = malloc(sizeof(char));
@@ -84,7 +85,7 @@ int main(void)
         }
 
         printf("You want to continue[Y/N]: ");
-        scanf("%c", choise);
+        scanf("%c[^\n]", choise);
         if (*choise == 'n' || *choise == 'N')
         {
             free(choise);
