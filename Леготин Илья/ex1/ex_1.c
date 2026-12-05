@@ -40,6 +40,7 @@ bool queen_f(int let, int ch)
         return true;
 }
 
+
 void check(bool num)
 {
     if(num == true)
