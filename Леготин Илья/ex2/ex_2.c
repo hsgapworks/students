@@ -3,9 +3,11 @@
 
 int main(void)
 {
+
     char k[10000] = ""; // <- Здесь входная строка
 
-    printf("Input string(under 10000 characters) is:");
+    
+    printf("Input string(under 10000 characters ) is:");
     scanf("%9999[^\n]s", k);
     unsigned num =0, stri =0, i1 =0 , i2 =0, len;
     char concl;
