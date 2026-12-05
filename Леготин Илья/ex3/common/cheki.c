@@ -24,5 +24,6 @@ void cheki(int *anw, int* righ, char n)
             }
         }
     }
+    
     printf("Cows:%d\tBulls:%d\n", cow, bull);
 }

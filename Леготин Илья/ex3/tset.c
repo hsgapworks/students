@@ -18,6 +18,7 @@ int main(void) {
         arr[j] = arr[j + 1];
     }
 
+    
     size--;
     }
 

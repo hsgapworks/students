@@ -25,6 +25,7 @@ int main()
     scanf("%d", &r);
 
 
+    
 
     // строка с правиьным ответом
     int *righ = image_num(r), answ[r];

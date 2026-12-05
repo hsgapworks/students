@@ -10,6 +10,7 @@ int* image_num(int n)
 
     
     
+    
     for(int i = 0; i < n; i++)
     {
         int idx = rand() % size;
