@@ -2,6 +2,7 @@
 
 void mod1(char)
 {
+    
     char *accur = NULL, c;
     short lens = 0;
 

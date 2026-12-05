@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
 // подключим факториал
 #include "../ex6/common/fctr.c"
 

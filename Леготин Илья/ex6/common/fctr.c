@@ -8,5 +8,6 @@ double fctr(double n)
     {
         prsv *= k;
     }
+    
     return prsv;
 }

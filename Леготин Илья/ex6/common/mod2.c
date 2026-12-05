@@ -6,7 +6,6 @@ void mod2(char)
     double *arg = malloc(sized), *acc = malloc(sized);
     short *n = malloc(sizesh), *anw = malloc(sizesh), *nmax = malloc(sizesh);
 
-
     double *res = malloc(sized), *tl_res = malloc(sized);
 
     printf("Input NMax: ");

@@ -1,5 +1,4 @@
 #include "../include/elemf.h"
-
 #include <math.h>
 
 double sin_tl(double *x, short *n, double *acc)
