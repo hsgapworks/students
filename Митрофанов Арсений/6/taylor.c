@@ -41,7 +41,6 @@ static double exp_precision(int k) {
 static double acos_tailor(int k) {
     double coefficient = -1.0;
     int i;
-    /* a(k+1) = a(k) * (2k+1)^2 / ((2k+2)(2k+3)) */
     for (i = 0; i < k; ++i)
         coefficient *= (2.0 * i + 1.0) * (2.0 * i + 1.0) /
                        ((2.0 * i + 2.0) * (2.0 * i + 3.0));

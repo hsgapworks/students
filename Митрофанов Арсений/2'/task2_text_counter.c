@@ -10,7 +10,7 @@ int main(void)
     printf("Enter one line: ");
 
     while ((ch = getchar()) != '\n' && ch != EOF) {
-        /* A word is a sequence of English letters only. */
+    
         if (isalpha((unsigned char)ch)) {
             if (!in_word) ++words;
             in_word = 1;

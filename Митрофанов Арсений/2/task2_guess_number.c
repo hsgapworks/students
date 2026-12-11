@@ -40,8 +40,8 @@ int main(void)
                 printf("Guessed Attempts: %d\n", attempts);
                 return 0;
             }
-            if (answer == '>') left = guess + 1;      /* secret is greater */
-            else if (answer == '<') right = guess - 1; /* secret is less */
+            if (answer == '>') left = guess + 1;
+            else if (answer == '<') right = guess - 1;
             else {
                 printf("Use only >, <, or =.\n");
                 --attempts;

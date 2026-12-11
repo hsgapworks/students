@@ -11,7 +11,6 @@ int main(void)
     printf("Second square:");
     scanf(" %c%c", &c, &d);
 
-    /* Difference between columns and rows. */
     x = abs(a - c);
     y = abs(b - d);
 
