@@ -35,11 +35,17 @@
 
 struct FileItem {
     char name[260];
-    long size;
+    long long size;
     int is_dir; // 1 - папка, 0 - файл
 };
 
+
 int main() {
+    #ifdef _WIN32
+        SetConsoleCP(CP_UTF8);
+        SetConsoleOutputCP(CP_UTF8);
+    #endif
+
     struct FileItem list[1000];
     int count = 0;
     char path[260];
@@ -53,8 +59,11 @@ int main() {
         char search_path[265]; // длина path + '\*'
         sprintf(search_path, "%s\\*", path);
 
-        WIN32_FIND_DATAA find_data;
-        HANDLE hFind = FindFirstFileA(search_path, &find_data);
+        wchar_t w_search_path[265];
+        MultiByteToWideChar(CP_UTF8, 0, search_path, -1, w_search_path, 265);
+
+        WIN32_FIND_DATAW find_data;
+        HANDLE hFind = FindFirstFileW(w_search_path, &find_data);
 
         if (hFind == INVALID_HANDLE_VALUE) {
             printf("An error occured while opening the directory\n");
@@ -62,18 +71,18 @@ int main() {
         }
 
         do {
-            if (strcmp(find_data.cFileName, ".") == 0 || strcmp(find_data.cFileName, "..") == 0) { // избавились от служебных . и ..
+            if (wcscmp(find_data.cFileName, L".") == 0 || wcscmp(find_data.cFileName, L"..") == 0) { // избавились от служебных . и ..
                 continue;
             }
 
             if (count >= 1000)
                 break;
 
-            strcpy(list[count].name, find_data.cFileName);
+            WideCharToMultiByte(CP_UTF8, 0, find_data.cFileName, -1, list[count].name, sizeof(list[count].name), NULL, NULL);
             list[count].is_dir = (find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) ? 1 : 0;
-            list[count].size = list[count].is_dir ? 0 : (long)find_data.nFileSizeLow;
+            list[count].size = list[count].is_dir ? 0 : (((long long)find_data.nFileSizeHigh << 32) | find_data.nFileSizeLow);
             count++;
-        } while (FindNextFileA(hFind, &find_data) != 0);
+        } while (FindNextFileW(hFind, &find_data) != 0);
 
         FindClose(hFind);
     #else
@@ -145,7 +154,7 @@ int main() {
             if (list[i].is_dir) {
                 printf("%-30s    - (folder)\n", list[i].name);
             } else {
-                printf("%-30s    %ld\n", list[i].name, list[i].size);
+                printf("%-30s    %lld\n", list[i].name, list[i].size);
             }
         }
         printf("\nSorting time: %.6f seconds.\n", time_spent);
