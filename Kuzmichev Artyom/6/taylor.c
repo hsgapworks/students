@@ -1,11 +1,8 @@
+#include <stdio.h>
 #include <math.h>
-#include "inaccuracy.c"
+#include "taylor.h"
+#include "inaccuracy.h"
 
-struct TaylorRes {
-    double reference;
-    double sum;
-    int n;
-};
 
 struct TaylorRes TaylorSin (double x0, double accuracy, int elements, char printall) {
     double reference = sin(x0);
@@ -72,7 +69,7 @@ struct TaylorRes TaylorExp (double x0, double accuracy, int elements, char print
         printf("    1\t%.16lf\t%.16lf\t%.16lf\n", sum, reference, sum - reference);
 
     int n;
-    for (n = 1; 2*n <= elements; n++) {
+    for (n = 1; n <= elements; n++) {
         next_element = element * x0 / n;
         //if ((((next_element > 0) ? 1 : -1) * next_element) < accuracy)
         if (Inaccuracy(element, next_element, accuracy))
@@ -81,10 +78,10 @@ struct TaylorRes TaylorExp (double x0, double accuracy, int elements, char print
         sum += element;
 
         if (printall)
-            printf("%5d\t%.16lf\t%.16lf\t%.16lf\n", 2*n+1, sum, reference, sum - reference);
+            printf("%5d\t%.16lf\t%.16lf\t%.16lf\n", n+1, sum, reference, sum - reference);
     }
 
-    struct TaylorRes result = {reference, sum, (2*n) - 1};
+    struct TaylorRes result = {reference, sum, n};
     return result;
 }
 

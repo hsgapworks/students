@@ -16,11 +16,21 @@
 4. сформировать чек за покупку;
 5. рассчитать итоговую сумму к оплате. */
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+#include <string.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "items.h"
 
-void main(void) {
+int main(void) {
+    #ifdef _WIN32
+        SetConsoleOutputCP(CP_UTF8);   /* только в Windows */
+    #endif
+
     char input[6]; // 4 байта на цифры, 1 - на \n и один - на \0
     int barcode;
     int count[10000] = {0};
@@ -29,16 +39,38 @@ void main(void) {
     printf("%-7s\t%-50s\t%-5s\t%-8s\n", "Barcode", "Name", "Price", "Discount");
 
     while (1) {
-        fgets(input, sizeof(input), stdin);
+        if (fgets(input, sizeof(input), stdin) == NULL)
+            break;
         
         if (input[0] == '\n')
             break;
-        
-        barcode = atoi(input); // строку в число
+
+        // очищаем остаток строки если больше 4 симвоов
+        if (strchr(input, '\n') == NULL) {
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            printf("\033[1A\r\033[KInvalid barcode (enter 4 digits 0000-9999)\n");
+            continue;
+        }
+
+        int valid = (input[4] == '\n');
+        for (int i = 0; i < 4 && valid; i++) {
+            if (!isdigit((unsigned char)input[i])) {
+                valid = 0;
+            }
+        }
+
+        if (!valid) {
+            printf("\033[1A\r\033[KInvalid barcode (enter 4 digits 0000-9999)\n");
+            continue;
+        }
+
+        barcode = atoi(input);
         count[barcode]++;
         struct ProductInfo info = products[barcode];
         printf("\033[1A\r\033[K%04d   \t%-50s\t%-5.0lf\t%-2.2lf%%    \tadded to receipt\n", barcode, info.name, info.price, info.discount * 100);
     }
+
     
     double totalPrice = 0.0;
     double totalDiscount = 0.0;
@@ -46,7 +78,6 @@ void main(void) {
     printf("\n%-50s\t%-10s\t%-8s\t%-6s\t%-10s\n", "Item", "Price", "Discount", "Number", "Cost");
     for (int i = 0; i <= 9999; i++) {
         if (count[i]) {
-            //наименование — стоимость за единицу (для упрощения в рублях без копеек) — количество — общая стоимость за товар
             struct ProductInfo info = products[i];
 
             totalPrice += info.price * count[i];
@@ -62,4 +93,6 @@ void main(void) {
         printf("TOTAL DISCOUNT: %.0lf\n", totalDiscount);
         printf("AMOUNT DUE: %.0lf\n", totalPrice - totalDiscount);
     }
+
+    return 0;
 }

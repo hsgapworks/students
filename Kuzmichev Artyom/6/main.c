@@ -24,7 +24,8 @@
 
 #include <stdio.h>
 #include <string.h>
-#include "taylor.c"
+#include "taylor.h"
+
 // #include <float.h>
 
 /* #define DELTA   DBL_TRUE_MIN
@@ -42,7 +43,8 @@ double Factorial (double n) {
 
 int main (void) {
     char func[6];
-    double x0, accuracy, max_term;
+    double x0, accuracy;
+    int max_term;
 
     while (1) {
         struct TaylorRes result;
@@ -52,15 +54,29 @@ int main (void) {
         if (answer == '1') {
             do {
                 printf("Choose a function that you need to count: sin, cos, exp, asinh\n> ");
-                scanf("%s", &func);
+                if (fgets(func, sizeof(func), stdin) == NULL) {
+                    return 1;   /* конец ввода */
+                }
+                func[strcspn(func, "\n")] = '\0';
             } while ((strcmp(func, "sin") != 0) && (strcmp(func, "cos") != 0) && (strcmp(func, "exp") != 0) && (strcmp(func, "asinh") != 0));
             printf("Set an X that you want to count a function value for\n> ");
             scanf("%lf", &x0);
-            printf("Set an accuracy that you need\n> ");
-            scanf("%lf", &accuracy);
-            printf("Set a limit of terms\n> ");
-            scanf("%lf", &max_term);
-            getchar();
+
+            do {
+                printf("Set an accuracy that you need (>= 0.000001)\n> ");
+                if (scanf("%lf", &accuracy) != 1) {
+                    accuracy = 0;
+                }
+                while (getchar() != '\n');
+            } while (accuracy < 0.000001);
+
+            do {
+                printf("Set a limit of terms (1 to 1000)\n> ");
+                if (scanf("%d", &max_term) != 1) {
+                    max_term = 0;
+                }
+                while (getchar() != '\n');
+            } while (max_term < 1 || max_term > 1000);
 
             printf("Func\t\tRef               \tRes               \tDiff              \tTerm (without 0-s)\n");
 
@@ -84,15 +100,23 @@ int main (void) {
             accuracy = -1;
 
             do {
-                printf("Choose a function that you need to count: sin, cos, exp, asinh\nType 'exit' to quit the program\n> ");
-                scanf("%s", &func);
+                printf("Choose a function that you need to count: sin, cos, exp, asinh\n> ");
+                if (fgets(func, sizeof(func), stdin) == NULL) {
+                    return 1;   /* конец ввода */
+                }
+                func[strcspn(func, "\n")] = '\0';
             } while ((strcmp(func, "sin") != 0) && (strcmp(func, "cos") != 0) && (strcmp(func, "exp") != 0) && (strcmp(func, "asinh") != 0));
             printf("Set an X that you want to count a function value for\n> ");
             scanf("%lf", &x0);
-            printf("Set an experiments number\n> ");
-            scanf("%lf", &max_term);
-            getchar();
-            
+
+            do {
+                printf("Set an experiments number (1 to 25)\n> ");
+                if (scanf("%d", &max_term) != 1) {
+                    max_term = 0;
+                }
+                while (getchar() != '\n');
+            } while (max_term < 1 || max_term > 25);
+
             printf("Terms\tRes               \tRef               \tDiff              \n");
             
             if (strcmp(func, "sin") == 0) {

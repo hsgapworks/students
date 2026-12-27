@@ -16,7 +16,7 @@
 
 double calculate(double height, double width, double depth) {
     // Поправки на толщину материала не делаем, т. к. в условии даны указания на h, w, d.
-    double mass;
+    double mass = 0.0;
     mass += (height * width * 5 / 1000000000) * FIBERBOARD_DENSITY;
     mass += 2 * (height * depth * 15 / 1000000000) * PARTICLEBOARD_DENSITY;
     mass += 2 * (width * depth * 15 / 1000000000) * PARTICLEBOARD_DENSITY;

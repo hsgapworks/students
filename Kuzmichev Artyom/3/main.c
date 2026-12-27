@@ -3,6 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <string.h>
+#include <ctype.h>
 
 int NumberLength;
 int number[5];
@@ -11,8 +13,7 @@ void clear_input() {
     while (getchar() != '\n'); // выбросить мусор до конца строки
 }
 
-int random(int from, int to) {
-    srand(time(NULL) << 16); // + getpid()
+int random_range(int from, int to) {
     return from + rand() % (to - from + 1);
 }
 
@@ -49,12 +50,12 @@ struct GuessRes CheckGuess (int guess[NumberLength]) {
 }
 
 void GenerateNumber (int length) {
-    number[0] = random(1, 9);
+    number[0] = random_range(1, 9);
     int next_num;
 
     for (int n = 1; n <= length - 1; n++) {
         do {
-            next_num = random(0, 9);                
+            next_num = random_range(0, 9);                
         } while (IsInNumber(next_num));
 
         number[n] = next_num;
@@ -62,28 +63,69 @@ void GenerateNumber (int length) {
 }
 
 int main(void) {
+    srand(time(NULL) << 16); // + getpid()
+
     do {
         struct GuessRes result;
 
-        printf("Enter a length of a number >>> ");
-        scanf("%d", &NumberLength);
+        printf("Enter a length of a number (2-5 digits)>>> ");
+        do {
+            scanf("%d", &NumberLength);
+            clear_input();
+        } while (NumberLength < 2 || NumberLength > 5);
 
-        char input[NumberLength];
+        char input[16]; // буфер с запасом (вместо char input[NumberLength])
         int guess[NumberLength];
 
         printf("Generating the best number for you, wait a second please ;)\n");
         GenerateNumber(NumberLength);
 
-        for (int i = 0; i <= NumberLength - 1; i++)
-            printf("%d", number[i]);
-        printf("\n");
+        // for (int i = 0; i <= NumberLength - 1; i++)
+        //     printf("%d", number[i]);
+        // printf("\n");
 
         printf("Done! Good luck. ");
 
         do {
-            printf("Guess the number >>> ");
-            
-            scanf("%5s", input);
+            int valid = 0;
+            while (!valid) {
+                printf("Guess the number >>> ");
+                if (fgets(input, sizeof(input), stdin) == NULL)
+                    continue;
+
+                // дочищаем, если слишком длинная строка
+                if (strchr(input, '\n') == NULL) {
+                    clear_input();
+                    printf("Error: enter exactly %d digits.\n", NumberLength);
+                    continue;
+                }
+                input[strcspn(input, "\r\n")] = 0; // убираем enter в конце
+
+                if ((int)strlen(input) != NumberLength) {
+                    printf("Error: enter exactly %d digits.\n", NumberLength);
+                    continue;
+                }
+
+                valid = 1;
+                for (int i = 0; i < NumberLength; i++) {
+                    if (!isdigit((unsigned char)input[i])) {
+                        valid = 0;
+                        break;
+                    }
+                    for (int j = 0; j < i; j++) {
+                        if (input[i] == input[j]) {
+                            valid = 0;
+                            break;
+                        }
+                    }
+                    if (!valid) break;
+                }
+
+                if (!valid) {
+                    printf("Error: use only unique digits.\n");
+                }
+            }
+
             for (int i = 0; i < NumberLength; i++)
                 guess[i] = input[i] - '0';
 
@@ -91,8 +133,7 @@ int main(void) {
             printf("Cows: %d; Oxen: %d\n", result.cows, result.oxen);
         } while (result.oxen != NumberLength);
 
+
         printf("\nCongratulations! You catched all the oxen.\nENTER to play again. Any other key to exit.\n");
-        
-        clear_input();
     } while (getchar() == '\n');
 }
