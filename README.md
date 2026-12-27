@@ -428,10 +428,10 @@ Push делается в свой fork (`origin`), pull request — в upstream.
 git checkout main
 git fetch upstream
 git merge upstream/main
-git checkout -b ivanov-task1
-git add "Иванов Иван/1/"
-git commit -m "Задание 1"
-git push -u origin ivanov-task1
+git checkout -b kuzmichev-task6
+git add "Kuzmichev Artyom/6/"
+git commit -m "Поправки для задания 6"
+git push -u origin kuzmichev-task6
 ```
 
 Первые три команды синхронизируют fork с upstream перед новой работой.
