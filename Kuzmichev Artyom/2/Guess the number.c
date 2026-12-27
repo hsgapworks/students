@@ -22,7 +22,7 @@ int random_range(int from, int to) {
 }
 
 void first_mode() {
-    int count;
+    int count = 0;
     int number, guess;
     number = random_range(1, 1000);
 
@@ -50,7 +50,7 @@ void first_mode() {
 }
 
 void second_mode() {
-    int count;
+    int count = 0;
     int number, guess;
     int minimum = 1;
     int maximum = 1000;
